@@ -1,0 +1,16 @@
+build:
+  maxIssues: 0
+complexity:
+  LongMethod:
+    active: false
+  TooManyFunctions:
+    active: false
+style:
+  MagicNumber:
+    active: false
+  ReturnCount:
+    active: false
+  MaxLineLength:
+    maxLineLength: 120
+formatting:
+  active: true
