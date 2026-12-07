@@ -1,5 +1,0 @@
-# This lock file documents the explicitly selected runtime versions.
-com.fasterxml.jackson.core:jackson-annotations:2.18.2=2.18.2
-com.fasterxml.jackson.core:jackson-core:2.18.2=2.18.2
-com.fasterxml.jackson.core:jackson-databind:2.18.2=2.18.2
-com.fasterxml.jackson.module:jackson-module-kotlin:2.18.2=2.18.2
