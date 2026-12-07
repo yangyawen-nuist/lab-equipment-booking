@@ -15,6 +15,7 @@ version = "1.0.0"
 kotlin { jvmToolchain(17) }
 
 dependencies {
+    detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:1.23.7")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.18.2")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.3")

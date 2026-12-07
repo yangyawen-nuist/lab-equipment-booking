@@ -1,3 +1,0 @@
-# Test dependencies are pinned in build.gradle.kts and this lock file.
-org.junit.jupiter:junit-jupiter:5.11.3=5.11.3
-org.junit.platform:junit-platform-launcher:1.11.3=1.11.3
