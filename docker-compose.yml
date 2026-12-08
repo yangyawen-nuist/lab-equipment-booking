@@ -1,0 +1,9 @@
+services:
+  equipment-booking:
+    build: .
+    image: lab-equipment-booking:1.0.0
+    volumes:
+      - equipment-data:/app/data
+    command: ["--command", "equipment-list"]
+volumes:
+  equipment-data:
