@@ -27,7 +27,7 @@ The default data file is `data/equipment.json`. Use `--file` to select another p
 
 ## Architecture
 
-`Main.kt` parses command-line arguments. `BookingService` manages equipment and bookings and checks for overlapping reservations on the same item. `JsonFileRepository` persists the records using atomic file writes.
+`Main.kt` parses command-line arguments. `BookingService` uses an equipment ID map for lookup and an ordered booking list for conflict checks and status updates. `JsonFileRepository` writes the records to a temporary file and then replaces the JSON data file.
 
 ## Development workflow
 
@@ -43,11 +43,11 @@ The Gradle Wrapper pins the Gradle version, and the build specifies dependency v
 ./gradlew detekt
 ```
 
-The tests cover overlapping reservations, cancellation, persistence and invalid date-time input. The project configures Detekt to fail the build on reported issues. It disables `LongMethod` and `TooManyFunctions` so that related booking rules can stay together.
+Six tests passed, covering reservation conflicts, cancellation, persistence, invalid date-time input, and command-line parsing. JaCoCo recorded 80 of 117 lines covered (68.4%) and 23 of 52 branches covered (44.2%). The HTML report is at `build/reports/jacoco/test/html/index.html`. Detekt passed with no unresolved findings. `LongMethod` and `TooManyFunctions` allow related booking rules to stay together. Disabling `MagicNumber` permits literal exit codes and argument offsets used by the CLI. Disabling `ReturnCount` allows an early return when the data file is absent.
 
 ## CI, containers and publishing
 
-`.github/workflows/ci.yml` defines the build, test, coverage and static analysis steps. The `Dockerfile` defines a multi-stage build, and `docker-compose.yml` provides a local container configuration. See [Publishing a container image](docs/artifact-registry.md) for instructions on tagging, pushing and pulling a versioned image.
+`.github/workflows/ci.yml` defines the build, test, coverage and static analysis steps. The `Dockerfile` defines a multi-stage build, and `docker-compose.yml` provides a local container configuration. Build locally with `docker compose build` and run the CLI with `docker compose run --rm equipment-booking`. Separate runs share the named data volume. See [Publishing a container image](docs/artifact-registry.md) for instructions on tagging, pushing and pulling a versioned image.
 
 ## Reflection
 

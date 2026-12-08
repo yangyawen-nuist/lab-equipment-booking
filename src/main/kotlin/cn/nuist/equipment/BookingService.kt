@@ -2,6 +2,7 @@ package cn.nuist.equipment
 
 class BookingService(private val repository: EquipmentRepository) {
     private val data = repository.load()
+    private val equipmentById = data.equipment.associateByTo(linkedMapOf(), Equipment::id)
 
     fun addEquipment(name: String, category: String, location: String): Equipment {
         requireText(name, "Equipment name")
@@ -10,6 +11,7 @@ class BookingService(private val repository: EquipmentRepository) {
         val equipment = Equipment(Ids.newId(), name.trim(), category.trim(), location.trim())
         data.equipment += equipment
         persist()
+        equipmentById.putIfAbsent(equipment.id, equipment)
         return equipment
     }
 
@@ -43,7 +45,7 @@ class BookingService(private val repository: EquipmentRepository) {
     }
 
     private fun findEquipment(id: String): Equipment =
-        data.equipment.find { it.id == id } ?: throw NotFoundException("Equipment not found: $id")
+        equipmentById[id] ?: throw NotFoundException("Equipment not found: $id")
 
     private fun persist() = repository.save(data)
 

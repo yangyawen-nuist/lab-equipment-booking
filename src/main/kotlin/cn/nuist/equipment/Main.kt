@@ -43,7 +43,7 @@ fun main(args: Array<String>) {
     }
 }
 
-private object Arguments {
+internal object Arguments {
     fun parse(args: Array<String>): Map<String, String> {
         val result = linkedMapOf<String, String>()
         var index = 0
